@@ -14,15 +14,15 @@ import sys
 LETTER = (
     "Hey, I heard what happened, and I'm really sorry. That hollow, "
     "embarrassed feeling \u2014 like you should have known better \u2014 "
-    "I've sat with it too. I did the same thing once: bought something I "
-    "couldn't explain to anyone, least of all myself. Here's the one thing "
-    "I wish someone had told me before my first loss: if you can't explain "
-    "what you're buying in one plain sentence, don't buy it yet. Not "
-    "because you're not smart enough, but because the market loves people "
-    "in a hurry. You don't have to quit. You just have to slow down. The "
-    "loss stings, and it will for a while, but it doesn't get to decide "
-    "who you are. Take your time. I'm here, and we'll go again \u2014 "
-    "slower \u2014 when you're ready."
+    "I've sat with it too. I bought a coin once off a stranger's tip and "
+    "couldn't tell you a week later what it even did. Here's the one thing "
+    "I wish someone had told me: if you can't explain what you're buying in "
+    "one plain sentence, don't buy it yet. Not because you're not smart "
+    "enough, but because the market loves people in a hurry. You don't "
+    "have to quit. You just have to slow down. The loss stings, but it "
+    "doesn't get to decide who you are. Keep that one sentence in your "
+    "pocket \u2014 it's yours now. Take your time. I'm here, and we'll go "
+    "again \u2014 slower \u2014 when you're ready."
 )
 
 
