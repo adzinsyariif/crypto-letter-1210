@@ -3,9 +3,12 @@
 
 The letter lives in this file as a single string so the program is fully
 self-contained: it reads nothing from the network, from git history, or from
-any file outside this repository. It writes the letter to /output/entry.txt,
-the path the competition's gate reads, and also to output/entry.txt next to
-this script, so a local run can be checked without a sandbox.
+any file outside this repository. It writes the letter exactly once, to
+<MAKEFUN_OUTPUT_DIR>/entry.txt (default /output), the path the
+competition's gate reads. It never writes under this script's own directory:
+at grading time the repository is mounted read-only, so creating anything
+there fails. It never removes, renames, or re-creates the output directory
+itself.
 """
 
 import os
@@ -33,25 +36,30 @@ def main() -> int:
               file=sys.stderr)
         return 1
 
-    # Paths resolved relative to this script's own location, never the
-    # working directory the program happens to be started from.
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    targets = [os.path.join(script_dir, "output", "entry.txt")]
-
-    # The gate reads /output/entry.txt; write there too when it exists
-    # (or can be created) so the graded run finds the letter.
+    # The gate reads <MAKEFUN_OUTPUT_DIR>/entry.txt (default /output).
+    # Write ONLY there. The repository is mounted read-only at grading
+    # time, so nothing may be created under this script's directory, and
+    # the output directory itself must not be removed, renamed, or
+    # re-created -- only the entry file inside it is ours to write.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    # The grader may read the file as a different user. A chmod failure
+    # must not fail the run -- the file is still written -- so ignore it.
     try:
-        os.makedirs("/output", exist_ok=True)
-        targets.append("/output/entry.txt")
+        os.chmod(path, 0o644)
     except OSError:
         pass
 
-    for path in targets:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(text)
+    # Read back what was written and confirm it is exactly the letter.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != text:
+        print("written entry.txt does not match the letter", file=sys.stderr)
+        return 1
 
-    print(f"wrote {len(text)} characters to {', '.join(targets)}")
+    print(f"wrote {len(text)} characters to {path}")
     return 0
 
 
